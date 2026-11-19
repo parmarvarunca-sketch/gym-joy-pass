@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { User, Session } from "@supabase/supabase-js";
-import { Loader2, UserCircle, ArrowLeft } from "lucide-react";
+import { Loader2, UserCircle, ArrowLeft, LogOut } from "lucide-react";
 import { SubscriptionPlans } from "@/components/SubscriptionPlans";
 import { CurrentPlan } from "@/components/CurrentPlan";
 import { DailyTip } from "@/components/DailyTip";
@@ -55,27 +55,28 @@ const Dashboard = () => {
   return (
     <div className="min-h-screen bg-background">
       <header className="border-b border-border bg-card/50 backdrop-blur">
-        <div className="container mx-auto flex items-center justify-between px-4 py-4">
-          <div className="flex items-center gap-3">
+        <div className="container mx-auto flex items-center justify-between gap-2 px-3 py-3 sm:px-4 sm:py-4">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <Button variant="ghost" size="icon" onClick={() => navigate("/")}>
               <ArrowLeft className="h-5 w-5" />
             </Button>
-            <h1 className="text-2xl font-bold text-foreground">FitLife Gym</h1>
+            <h1 className="truncate text-lg font-bold text-foreground sm:text-2xl">FitLife Gym</h1>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <span className="hidden text-sm text-muted-foreground sm:inline">{user.email}</span>
             <ThemeSwitcher />
             <Button variant="ghost" size="icon" onClick={() => navigate("/profile")}>
               <UserCircle className="h-5 w-5" />
             </Button>
-            <Button variant="outline" onClick={handleSignOut}>
-              Sign Out
+            <Button variant="outline" size="sm" onClick={handleSignOut} aria-label="Sign Out">
+              <LogOut className="h-4 w-4 sm:mr-2" />
+              <span className="hidden sm:inline">Sign Out</span>
             </Button>
           </div>
         </div>
       </header>
 
-      <div className="container mx-auto px-4 py-8 space-y-8">
+      <div className="container mx-auto space-y-6 px-3 py-6 sm:space-y-8 sm:px-4 sm:py-8">
         {/* Daily Tip + Current Plan */}
         <div className="grid gap-6 lg:grid-cols-2">
           <DailyTip />
@@ -94,7 +95,7 @@ const Dashboard = () => {
         {/* All Plans Section */}
         <div>
           <div className="mb-8 text-center">
-            <h2 className="mb-2 text-3xl font-bold text-foreground">Choose Your Plan</h2>
+            <h2 className="mb-2 text-2xl font-bold sm:text-3xl text-foreground">Choose Your Plan</h2>
             <p className="text-muted-foreground">
               Select the membership that best fits your fitness journey
             </p>

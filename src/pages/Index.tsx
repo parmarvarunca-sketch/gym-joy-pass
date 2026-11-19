@@ -126,7 +126,7 @@ const Index = () => {
               <Zap className="h-4 w-4 text-primary" />
               <span className="text-sm font-medium text-primary">Welcome to FitLife Gym</span>
             </div>
-            <h1 className="mb-6 text-5xl font-bold tracking-tight text-foreground md:text-7xl">
+            <h1 className="mb-6 text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-7xl">
               Transform Your Body,
               <br />
               <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
@@ -205,7 +205,7 @@ const Index = () => {
               <Play className="h-4 w-4 text-primary" />
               <span className="text-sm font-medium text-primary">Tour Our Facility</span>
             </div>
-            <h2 className="mb-4 text-4xl font-bold text-foreground">
+            <h2 className="mb-4 text-3xl sm:text-4xl font-bold text-foreground">
               Experience Our Gym
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">

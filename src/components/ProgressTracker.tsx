@@ -99,7 +99,7 @@ export const ProgressTracker = ({ userId }: ProgressTrackerProps) => {
   return (
     <Card>
       <CardHeader>
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <CardTitle className="flex items-center gap-2">
               <TrendingUp className="h-5 w-5 text-primary" />
@@ -113,7 +113,7 @@ export const ProgressTracker = ({ userId }: ProgressTrackerProps) => {
                 <Plus className="mr-1 h-4 w-4" /> Log Progress
               </Button>
             </DialogTrigger>
-            <DialogContent>
+            <DialogContent className="max-h-[90vh] overflow-y-auto">
               <DialogHeader>
                 <DialogTitle>Log Today's Progress</DialogTitle>
               </DialogHeader>
@@ -179,7 +179,7 @@ export const ProgressTracker = ({ userId }: ProgressTrackerProps) => {
               <h4 className="text-sm font-medium text-foreground">Recent Logs</h4>
               {logs.slice(-5).reverse().map((log) => (
                 <div key={log.id} className="flex items-center justify-between rounded-lg border border-border bg-muted/30 p-3 text-sm">
-                  <div className="flex items-center gap-4">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                     <Activity className="h-4 w-4 text-primary" />
                     <span className="text-muted-foreground">{new Date(log.logged_at).toLocaleDateString()}</span>
                     {log.weight_kg && <span>{log.weight_kg} kg</span>}
