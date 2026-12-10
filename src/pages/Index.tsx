@@ -3,6 +3,7 @@ import { useNavigate, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Dumbbell, Zap, Users, Award, Play, MoreVertical, LayoutDashboard, User, LogIn, LogOut, ShieldCheck } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { TrialModal } from "@/components/TrialModal";
 
 const Index = () => {
   const navigate = useNavigate();
@@ -62,6 +63,8 @@ const Index = () => {
         </Button>
         {menuOpen && (
           <div className="absolute right-0 mt-2 w-56 rounded-xl border border-border bg-popover p-1.5 shadow-xl">
+            <Button variant="ghost" className={menuItemClass} onClick={() => { setMenuOpen(false); navigate("/calculators"); }}>Fitness Calculators</Button>
+            <Button variant="ghost" className={menuItemClass} onClick={() => { setMenuOpen(false); navigate("/classes"); }}>Class Schedule</Button>
             {signedIn ? (
               <>
                 <button
@@ -157,6 +160,11 @@ const Index = () => {
                   View Plans
                 </Button>
               </Link>
+            </div>
+            <div className="mt-5 flex flex-wrap justify-center gap-3">
+              <Button variant="ghost" onClick={() => navigate("/calculators")}>BMI / TDEE / Macros</Button>
+              <Button variant="ghost" onClick={() => navigate("/classes")}>Class Schedule</Button>
+              <TrialModal />
             </div>
           </div>
         </div>

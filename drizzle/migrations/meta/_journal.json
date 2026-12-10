@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796924499881,
+      "tag": "0000_fitness_classes_and_trials",
+      "breakpoints": true
+    }
+  ]
+}

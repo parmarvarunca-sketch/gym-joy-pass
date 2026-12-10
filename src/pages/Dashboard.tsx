@@ -12,6 +12,7 @@ import { ProgressTracker } from "@/components/ProgressTracker";
 import { WorkoutNotes } from "@/components/WorkoutNotes";
 import { SubscriptionHistory } from "@/components/SubscriptionHistory";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
+import { TrialModal } from "@/components/TrialModal";
 
 const Dashboard = () => {
   const navigate = useNavigate();
@@ -77,6 +78,11 @@ const Dashboard = () => {
       </header>
 
       <div className="container mx-auto space-y-6 px-3 py-6 sm:space-y-8 sm:px-4 sm:py-8">
+        <nav aria-label="Fitness tools" className="flex flex-wrap gap-3">
+          <Button variant="outline" onClick={() => navigate("/calculators")}>BMI / TDEE / Macros</Button>
+          <Button variant="outline" onClick={() => navigate("/classes")}>Class Schedule</Button>
+          <TrialModal />
+        </nav>
         {/* Daily Tip + Current Plan */}
         <div className="grid gap-6 lg:grid-cols-2">
           <DailyTip />

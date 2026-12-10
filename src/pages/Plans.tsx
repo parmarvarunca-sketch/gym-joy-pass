@@ -9,6 +9,9 @@ import { toast } from "sonner";
 import basicPlanImage from "@/assets/basic-plan.jpg";
 import premiumPlanImage from "@/assets/premium-plan.jpg";
 import elitePlanImage from "@/assets/elite-plan.jpg";
+import { BillingToggle, MembershipComparison } from "@/components/MembershipComparison";
+import { membershipPrice } from "@/lib/fitness";
+import { TrialModal } from "@/components/TrialModal";
 
 interface Plan {
   id: string;
@@ -30,6 +33,7 @@ const Plans = () => {
   const navigate = useNavigate();
   const [plans, setPlans] = useState<Plan[]>([]);
   const [loading, setLoading] = useState(true);
+  const [annual, setAnnual] = useState(false);
 
   useEffect(() => {
     fetchPlans();
@@ -61,8 +65,10 @@ const Plans = () => {
     }
   };
 
-  const handleSelectPlan = () => {
-    navigate("/auth");
+  const handleSelectPlan = async () => {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (session) toast.info("Payment checkout is not available yet. Prices shown are membership offers.");
+    else navigate("/auth?next=" + encodeURIComponent("/plans"));
   };
 
   if (loading) {
@@ -97,12 +103,14 @@ const Plans = () => {
           </p>
         </div>
 
+        <BillingToggle annual={annual} onChange={setAnnual} />
+        <div className="mb-8 text-center"><TrialModal /></div>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
           {plans.map((plan, index) => (
             <Card 
               key={plan.id} 
               className={`flex flex-col overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 ${
-                index === 1 ? "border-primary/50 shadow-lg scale-105" : ""
+                index === 1 ? "border-primary/50 shadow-lg" : ""
               }`}
             >
               <div className="relative h-48 overflow-hidden">
@@ -122,9 +130,10 @@ const Plans = () => {
                 <CardTitle className="text-2xl">{plan.name}</CardTitle>
                 <CardDescription>{plan.description}</CardDescription>
                 <div className="flex items-baseline gap-2 mt-4">
-                  <span className="text-4xl font-bold text-primary">${plan.price}</span>
-                  <span className="text-muted-foreground">/month</span>
+                  <span className="text-4xl font-bold text-primary">${membershipPrice(plan.price, annual)}</span>
+                  <span className="text-muted-foreground">/{annual ? "year" : "month"}</span>
                 </div>
+                {annual && <p className="text-sm text-muted-foreground">Save ${plan.price * 2} per year · Paid annually</p>}
               </CardHeader>
 
               <CardContent className="flex-grow">
@@ -151,6 +160,7 @@ const Plans = () => {
           ))}
         </div>
 
+        <MembershipComparison plans={plans} annual={annual} />
         <div className="text-center mt-12">
           <p className="text-muted-foreground">
             All plans include access to our state-of-the-art facilities

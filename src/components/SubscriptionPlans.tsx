@@ -4,6 +4,8 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Button } from "@/components/ui/button";
 import { Check } from "lucide-react";
 import { toast } from "sonner";
+import { BillingToggle, MembershipComparison } from "@/components/MembershipComparison";
+import { membershipPrice } from "@/lib/fitness";
 
 interface Plan {
   id: string;
@@ -11,7 +13,7 @@ interface Plan {
   description: string;
   price: number;
   duration_months: number;
-  features: string[] | any;
+  features: string[];
 }
 
 interface SubscriptionPlansProps {
@@ -21,6 +23,7 @@ interface SubscriptionPlansProps {
 export const SubscriptionPlans = ({ userId }: SubscriptionPlansProps) => {
   const [plans, setPlans] = useState<Plan[]>([]);
   const [loading, setLoading] = useState(true);
+  const [annual, setAnnual] = useState(false);
 
   useEffect(() => {
     fetchPlans();
@@ -39,7 +42,7 @@ export const SubscriptionPlans = ({ userId }: SubscriptionPlansProps) => {
     } else {
       const formattedPlans = data?.map(plan => ({
         ...plan,
-        features: Array.isArray(plan.features) ? plan.features : JSON.parse(plan.features as string)
+        features: Array.isArray(plan.features) ? plan.features.filter((f): f is string => typeof f === "string") : []
       })) || [];
       setPlans(formattedPlans);
     }
@@ -55,7 +58,9 @@ export const SubscriptionPlans = ({ userId }: SubscriptionPlansProps) => {
   }
 
   return (
-    <div className="grid gap-6 md:grid-cols-3">
+    <div>
+      <BillingToggle annual={annual} onChange={setAnnual} />
+      <div className="grid gap-6 md:grid-cols-3">
       {plans.map((plan, index) => (
         <Card
           key={plan.id}
@@ -76,8 +81,8 @@ export const SubscriptionPlans = ({ userId }: SubscriptionPlansProps) => {
           </CardHeader>
           <CardContent className="space-y-4">
             <div>
-              <span className="text-4xl font-bold text-foreground">${plan.price}</span>
-              <span className="text-muted-foreground">/month</span>
+              <span className="text-4xl font-bold text-foreground">${membershipPrice(plan.price, annual)}</span>
+              <span className="text-muted-foreground">/{annual ? "year" : "month"}</span>
             </div>
             <ul className="space-y-2">
               {plan.features.map((feature, i) => (
@@ -99,6 +104,8 @@ export const SubscriptionPlans = ({ userId }: SubscriptionPlansProps) => {
           </CardFooter>
         </Card>
       ))}
+      </div>
+      <MembershipComparison plans={plans} annual={annual} />
     </div>
   );
 };

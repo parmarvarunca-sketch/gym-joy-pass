@@ -14,6 +14,70 @@ export type Database = {
   }
   public: {
     Tables: {
+      class_bookings: {
+        Row: {
+          class_session_id: string
+          created_at: string
+          id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          class_session_id: string
+          created_at?: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          class_session_id?: string
+          created_at?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "class_bookings_class_session_id_fkey"
+            columns: ["class_session_id"]
+            isOneToOne: false
+            referencedRelation: "class_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      class_sessions: {
+        Row: {
+          booked_count: number
+          capacity: number
+          category: string
+          duration_minutes: number
+          id: string
+          instructor: string
+          starts_at: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          booked_count?: number
+          capacity: number
+          category: string
+          duration_minutes: number
+          id?: string
+          instructor: string
+          starts_at: string
+          title: string
+        }
+        Update: {
+          booked_count?: number
+          capacity?: number
+          category?: string
+          duration_minutes?: number
+          id?: string
+          instructor?: string
+          starts_at?: string
+          title?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -150,6 +214,34 @@ export type Database = {
         }
         Relationships: []
       }
+      trial_requests: {
+        Row: {
+          created_at: string
+          display_name: string
+          id: string
+          preferred_date: string
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          display_name: string
+          id?: string
+          preferred_date: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          display_name?: string
+          id?: string
+          preferred_date?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
@@ -247,6 +339,14 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      request_day_pass: {
+        Args: { _date: string; _name: string }
+        Returns: undefined
+      }
+      set_class_booking: {
+        Args: { _book: boolean; _session_id: string }
+        Returns: undefined
       }
     }
     Enums: {
